@@ -1,0 +1,5 @@
+{
+  "name": "Invoice Generator",
+  "description": "A mobile-first web application to generate and send professional invoices for your company. It leverages AI to help you write item descriptions and notes, making the process faster and more professional.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF--8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Invoice Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+      @media print {
+        /* Hide elements that are not meant for printing */
+        .no-print {
+          display: none !important;
+        }
+        
+        /* Reset styles on the body for a clean print slate */
+        body {
+          background-color: #ffffff !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          font-size: 10pt; /* Adjust base font size for print */
+        }
+        
+        /* The component returned by React is inside #root, ensure it's clean */
+        #root {
+          padding: 0 !important;
+          margin: 0 !important;
+        }
+        
+        /* Reset the styles of the wrapper divs around the invoice content */
+        .invoice-preview-wrapper {
+          background-color: #ffffff !important;
+          padding: 0 !important;
+          margin: 0 !important;
+          min-height: auto !important;
+        }
+
+        .invoice-preview-wrapper > div {
+            max-width: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        
+        /* Style the actual invoice content for printing */
+        #invoice-preview {
+          box-shadow: none !important;
+          border: none !important;
+          width: 100% !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          -webkit-print-color-adjust: exact; /* For Chrome, Safari, Edge */
+          print-color-adjust: exact; /* Standard */
+        }
+
+        /* Prevent page breaks inside critical elements like table rows or info boxes */
+        tr, .grid > div {
+            page-break-inside: avoid;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.16.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-slate-50">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
